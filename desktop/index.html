@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>灵界 · 流岚 ｜ 借景成灯</title>
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; connect-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; worker-src 'self' blob:; media-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<link rel="stylesheet" href="dist/game.css"><link rel="icon" href="../art/icon.png">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101b20;color:#fff2d9;font-family:'Songti SC','STSong',serif;overflow:hidden}
+#world{display:block;width:100vw;height:100vh;touch-action:none;cursor:grab}#world:active{cursor:grabbing}
+#cover{position:fixed;inset:0;z-index:30;background:linear-gradient(90deg,#091719c4,#0d181f55 31%,transparent 66%),linear-gradient(0deg,#090e15a3,transparent 32%,transparent 87%,#0d19202a);display:flex;align-items:center;padding-left:6.75vw;transition:opacity .82s}
+#cover.hide{opacity:0;pointer-events:none}#cover article{text-align:center;width:clamp(250px,24vw,420px);filter:drop-shadow(0 3px 24px #120c06a3);animation:enter 1.65s ease}
+#mark{width:clamp(90px,8vw,144px);height:auto;opacity:.97;margin-bottom:1vh}
+#cover h1{font-size:clamp(96px,9.35vw,162px);font-family:'Kaiti SC','STKaiti','Songti SC',serif;margin:0;letter-spacing:.085em;line-height:1.12;font-weight:500;text-shadow:0 2px 2px #54261770;color:#fff1d7;padding-left:.095em;white-space:nowrap}
+#cover .sub{display:flex;align-items:center;gap:17px;justify-content:center;color:#ffe3b5;margin:2.8vh 0 8vh;letter-spacing:.55em;font-size:clamp(15px,1.38vw,24px);text-indent:.55em;white-space:nowrap}
+#cover .sub:before,#cover .sub:after{content:'';height:1px;flex:1;background:linear-gradient(90deg,transparent,#efcc8e)}
+#cover .sub:after{transform:scaleX(-1)}
+#begin{position:relative;border:0;border-block:1px solid #f9dda186;background:linear-gradient(90deg,#4c241a00,#92361dcc 13%,#a9432fec 49%,#92361dcc 87%,#4c241a00);padding:14px 28px;letter-spacing:.34em;text-indent:.34em;font:600 clamp(17px,1.32vw,24px) 'Songti SC',serif;color:#fff3d7;cursor:pointer;transition:filter .25s,transform .25s}
+#begin:before,#begin:after{content:'';height:6px;width:6px;position:absolute;top:43%;left:0;border:1px solid #f8d092;transform:rotate(45deg)}
+#begin:after{left:auto;right:0}
+#begin:disabled{cursor:wait;filter:saturate(.45)}#begin:enabled:hover{filter:brightness(1.21);transform:scale(1.04)}
+#hint{display:block;margin-top:19px;letter-spacing:.16em;font:13px 'PingFang SC',sans-serif;color:#ffe9c4d9}
+#toHeavens,#toRide,#toWing,#toWalk,#toLamp,#toArc{cursor:pointer;border:0;border-bottom:1px solid #e6be7f73;font:15px 'Songti SC',serif;background:none;letter-spacing:.16em;color:#fbe5bf;padding:.6em .27em .5em .48em;margin-left:1.6em}
+#toHeavens:hover,#toRide:hover,#toWing:hover,#toWalk:hover,#toLamp:hover,#toArc:hover{color:white;border-color:#f9d892}
+.chapters{display:grid;grid-template-columns:repeat(2,max-content);gap:.25em 1.8em;justify-content:center;padding-top:1.45vh}
+#cover .chapters button{margin:0;min-width:5.3em;letter-spacing:.14em;font-size:clamp(13px,1.05vw,16px)}
+
+#toWing:before,#toWing:after{display:inline-block;content:"";width:2em;height:1px;vertical-align:middle;background:linear-gradient(90deg,transparent,#d6ad6b);margin-right:.7em}
+#toWing:after{transform:rotate(180deg);margin:0 0 0 .52em}
+#cover #toWing{grid-column:1/-1;justify-self:center}
+@media(max-height:780px){#cover .chapters{grid-template-columns:repeat(3,max-content)}#cover .sub{margin:1.3vh 0 2.9vh}}
+@media(max-height:685px){#cover .sub{margin:1.5vh 0 4vh}#cover h1{font-size:clamp(68px,14vh,96px)}#cover footer{bottom:2vh}}
+#rideHelp.tour .flyOnly,#rideHelp:not(.tour) .walkOnly{display:none}
+#rideHelp{z-index:36;position:fixed;bottom:5vh;left:50%;transform:translateX(-50%);opacity:0;pointer-events:none;transition:opacity .28s;color:#fff7de;background:linear-gradient(90deg,transparent,#101f31ca 10%,#101f31ca 90%,transparent);padding:.75em 3em;font:clamp(12px,1.16vw,17px) 'Songti SC',serif;letter-spacing:.12em;white-space:nowrap}
+#rideHelp.show{opacity:1;pointer-events:auto}
+#rideLight,#rideQuality{color:#ffdc9b} #rideSize{font-variant-numeric:tabular-nums;letter-spacing:.03em} @media(max-width:1290px){#rideHelp{font-size:12px;letter-spacing:.025em;padding:.85em 1em;max-width:93vw;white-space:normal;line-height:1.75;width:max-content;text-align:center}}
+#rideHelp button{background:none;font:inherit;color:#ffe1a2;border:0;cursor:pointer;letter-spacing:inherit}
+body:has(#cover.inRide) #world{cursor:none}
+#skyNav{z-index:34;position:fixed;left:50%;transform:translateX(-50%);bottom:4vh;display:flex;align-items:center;white-space:nowrap;gap:8px;padding:5px 14px;background:#101c28d9;border-block:1px solid #dfbe804c;box-shadow:0 6px 22px #09151e30}
+#skyNav[hidden]{display:none}
+#skyNav button{font:16px 'Songti SC',serif;color:#fae6c5cc;background:none;letter-spacing:.11em;cursor:pointer;padding:.7em .86em;border:0;border-bottom:1px solid transparent}
+#skyNav [aria-pressed=true],#skyNav button:hover{color:#fff2d3;border-color:#ffe4aa}
+#skyNav button:last-child{border-left:1px solid #dfbe8054;font-size:14px;margin-left:.5em}
+@media(max-width:500px){#skyNav{padding:4px;gap:0}#skyNav button{font-size:14px;padding:.65em .47em}}
+#cover footer{position:absolute;bottom:4.5vh;right:4vw;display:flex;gap:1.45em;color:#ffecd2d4;align-items:center;font-size:14px;letter-spacing:.21em}
+#cover footer i{height:1.2em;width:1px;background:#ffebba73}
+#error{position:fixed;top:5vh;left:10%;width:80%;z-index:50;font:16px 'PingFang SC';background:#351915ef;padding:19px 26px;border:1px solid #9d7750;color:#fff5dc}
+@keyframes enter{0%{opacity:.05;transform:translateY(12px)}100%{opacity:1;transform:none}}
+#cover.opening{background:linear-gradient(90deg,#070f1bdf,#09142163 52%,#0c253a1c),url(../art/arc.jpg) center/cover}
+#cover.opening #begin:after{animation:turn 2s infinite linear}
+@keyframes turn{to{transform:rotate(405deg)}}
+#return{position:absolute;right:4vw;top:3.6vh;display:flex;gap:.6em}
+#return a,#error a,#error button{color:#fff8e8;font:14px/1.5 system-ui;cursor:pointer;text-decoration:none;padding:.65em 1em;background:#0a172896;border:1px solid #ffe8c655;border-radius:2em}
+#return a:hover,#error a:hover,#error button:hover{background:#0a1728da}
+#error{line-height:1.8;text-align:center}
+#error a,#error button{display:inline-block;margin:.7em .35em}
+@media(max-height:560px){#mark,#cover footer{display:none}#cover .chapters{gap:.2em .7em}}
+@media(max-width:650px){#cover{padding:0;justify-content:center}#cover footer{display:none}#cover #return{top:2vh}}
+</style>
+</head><body>
+<canvas id="world" aria-label="灵界 · 三维世界"></canvas>
+<div id="cover" class="opening">
+<nav id="return"><a href="../">‹　选版本</a><a href="../lite/">轻量版　↗</a></nav>
+<article>
+<svg id="mark" viewBox="0 0 126 69" fill="none" stroke="#ffe1a2" stroke-linejoin="round" stroke-linecap="round">
+<path d="M30 49a33 33 0 1 1 66 0M8 49q19 1 35-18l6 5 14-15 15 16 8-8q14 20 33 20M22 52q17 2 28-5l13-13 10 11q10 8 33 7M51 54h25M38 60h50M57 65h9"/>
+<path d="M7 40h30m48 1h26M0 44h22m86 1h16M41 23h14m16-6h10" opacity=".7"/>
+<circle cx="63" cy="17" r="4.3" fill="#ffe3a8"/>
+</svg>
+<h1>灵界</h1><div class="sub">借景成灯</div>
+<button id="begin" disabled>云门渐开</button><small id="hint">正在展开山河卷</small><div class="chapters"><button hidden id="toStudio" title="近看人物与景物">观物</button><button hidden id="toHeavens" title="看云海中的三尊造像与星空群像">云上观境</button><button hidden id="toRide" title="云间试骑，T 切换时辰，V 试骑画质，数字键切换五骑，Esc 返回">云间试骑</button><button hidden id="toWalk" title="宫门行记，24 秒实机运镜，V 画质，0 重播，H 隐藏提示，Esc 返回">宫门行记</button><button hidden id="toArc" title="观阙台的 32 秒晨昏长镜头，V 画质，0 重播，H 隐藏提示，Esc 返回">回廊听风</button><button hidden id="toLamp" title="书楼掌灯，12 秒连续近景，V 画质，0 重播，H 隐藏提示，Esc 返回">书楼掌灯</button><button hidden id="toWing" title="乘风，五骑二十秒，V 切换画质，0 重播，H 隐藏提示，Esc 返回">五骑乘风</button></div>
+</article>
+<footer><span>悬霄宫</span><i></i><span>天一书楼</span></footer>
+</div>
+<nav hidden id="skyNav" aria-label="云上观境"><button aria-pressed="true">云上观境</button><button aria-pressed="false">仰观无尽</button><button>返回　Esc</button></nav>
+<div id="rideHelp"><span id="rideLight">晴昼</span><span class="flyOnly">　·　T 换光</span>　·　V <span id="rideQuality"></span> <span id="rideSize"></span><span class="flyOnly">　·　1–5 换骑　·　L 机位　·　K 运镜　·　0 重飞</span><span class="walkOnly">　·　0 重播</span>　·　H 隐藏　 <button tabindex="-1">返回 Esc</button></div>
+<div id="error" hidden></div>
+<script src="start.js"></script></body></html>

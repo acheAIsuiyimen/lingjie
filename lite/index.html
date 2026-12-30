@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<title>灵界 · 乘风 03</title>
+<meta name="description" content="骑乘青螭或裁云鹤自由飞越云海，探访四地二十景，拍下此刻的山河。">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<link rel="icon" type="image/png" href="../art/icon.png">
+<link rel="stylesheet" href="./sky.css">
+</head>
+<body>
+<main id="world" aria-label="灵界乘风">
+<canvas id="land" aria-hidden="true"></canvas>
+<canvas id="air" aria-label="青螭、裁云鹤与回天廊"></canvas>
+<canvas id="fire" aria-hidden="true"></canvas>
+<div id="shade"></div><div id="veil"></div>
+<div id="steer" aria-label="拖动转视角，按住空白处再推可连续转动"></div>
+<div id="orbitPad" aria-hidden="true" hidden><b class="across"></b><i id="orbitStick"></i></div>
+<header>
+  <a id="brand" href="../" aria-label="返回灵界首页" title="返回灵界首页"><h1>灵界</h1><b>乘<br>风</b></a>
+  <div id="run" hidden><button id="home" aria-label="返回起点"><svg viewBox="0 0 24 24"><path d="M14 5l-7 7 7 7"/></svg></button><div><strong id="place"></strong><button id="map" aria-label="打开山河图" hidden><span class="mapname">山河图</span><span id="where">回天廊</span><svg viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg></button><div id="count"><i></i><i></i><i></i></div></div></div>
+  <div class="tool">
+    <button id="learn" aria-label="从回天廊开始新手引导">新手引导</button>
+    <button id="rotate" aria-pressed="false" hidden>横屏</button>
+    <button id="hour" aria-label="切换时辰" hidden></button>
+    <button id="ride" hidden>换鹤</button>
+    <button id="photo" aria-label="进入取景"><svg viewBox="0 0 24 24"><path d="M8 6l1.4-2h5.2L16 6h3.5A2.5 2.5 0 0122 8.5v8a2.5 2.5 0 01-2.5 2.5h-15A2.5 2.5 0 012 16.5v-8A2.5 2.5 0 014.5 6Z"/><circle cx="12" cy="12.5" r="4"/></svg></button>
+  </div>
+</header>
+<div id="landing" class="foot" hidden>
+ <div id="times" aria-label="选择启程时辰">
+  <button data-zone="0" aria-pressed="true"><svg viewBox="0 0 32 26"><path d="M3 20h26M8 24h16M7 17a9 9 0 0118 0M16 1v4M4 6l3 3M28 6l-3 3"/></svg>清晓</button>
+  <button data-zone="1" aria-pressed="false"><svg viewBox="0 0 32 26"><path d="M4 16h20M15 20h14M4 24h16M8 13a8 8 0 1116 0"/></svg>落霞</button>
+  <button data-zone="2" aria-pressed="false"><svg viewBox="0 0 32 26"><path d="M15 2a11 11 0 1012 14A10 10 0 0115 2ZM25 3v6M22 6h6"/></svg>月夜</button>
+ </div>
+ <div id="mounts"><button data-mount="1" aria-pressed="true">青螭</button><i></i><button data-mount="0" aria-pressed="false">裁云鹤</button></div>
+ <div id="go"><button class="gold" id="start">自由探索</button><button id="classic">循灯寻月 <span>›</span></button></div>
+ <p id="tip" hidden>当前设备使用二维模式，可滑动寻灯</p>
+</div>
+<div id="hint" class="foot" role="status" hidden><span id="guide">向灯火滑动</span></div>
+<button id="way" hidden><i>↑</i><span></span>　×</button>
+<div id="pilot" hidden>
+ <div id="pad" role="group" aria-label="摇杆前后左右飞行，重按或推到外圈加速"><div id="ring"><b class="across"></b><i id="stick"></i></div></div>
+ <button id="cruise" aria-pressed="false">巡航</button>
+ <div id="height"><button id="up" aria-label="上升"><svg viewBox="0 0 24 24"><path d="M5 15l7-7 7 7"/></svg></button>
+ <button id="down" aria-label="下降"><svg viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg></button></div>
+ <p id="keys">W S 前后　← → 平移　A D 转向　Q E 升降　M 地图</p>
+</div>
+<div id="archMark" hidden aria-hidden="true"><i></i></div>
+<aside id="coach" hidden aria-label="初游指引">
+ <div id="task" role="status"><div><span id="taskNum"></span><b id="taskTitle"></b></div><p id="taskText"></p></div>
+ <button id="retryLesson" hidden>重来</button><button id="skipLesson" aria-label="跳过新手引导">跳过</button>
+ <i id="taskFill" aria-hidden="true"></i>
+</aside>
+<section id="dest" hidden><div class="places"><button id="close" aria-label="关闭地点"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M5 19L19 5"/></svg></button><h2>山河图</h2>
+ <div id="lands" aria-label="选择区域"></div>
+ <div id="scroll"><div id="relief"><canvas id="silk" aria-label="飞行区域与当前位置"></canvas><div id="pins"></div></div>
+ <div id="legend"><div id="modes"><button id="jump" aria-pressed="true">直达</button><button id="lead" aria-pressed="false">引路</button></div>
+ <div id="points"></div></div></div>
+ <p id="how"></p></div></section>
+<div id="loader" class="foot">云开见山</div>
+<div id="frame" hidden>
+ <p id="shutterTip">点快门，留下第一张云海照片</p>
+ <button id="zoom" aria-label="切换焦距">1×</button><button id="back">返回</button>
+ <div class="snap foot"><button id="clean">纯风景</button><button id="shutter" aria-label="拍照"></button><button id="switch">换时辰</button></div>
+</div>
+<section id="shot" hidden><img id="picture" alt="在灵界拍下的此刻"><div class="foot"><p id="info" role="status"></p><button id="again">继续取景</button><button id="save" class="gold">下载照片</button></div></section>
+<section id="ending" hidden><div class="panel"><p>抱月门　·　素衡</p><h2 id="verse">双镜引月</h2>
+ <div id="riddle"><p>转动两面铜镜，让两道光都朝上。</p>
+ <div class="pair"><button aria-label="左镜"><span></span></button><button aria-label="右镜"><span></span></button></div></div>
+ <div id="reward" hidden><p>三盏天灯，照见了回家的路。</p>
+ <button id="keep" class="gold">留一张影</button></div>
+ <button id="replay">回到起点</button>
+</div></section>
+</main>
+<script src="./arch.js"></script>
+<script src="./mesh.js"></script>
+<script src="./dragon.js"></script>
+<script src="./palace.js"></script>
+<script src="./vow.js"></script>
+<script src="./veranda.js"></script>
+<script src="./lotus.js"></script>
+<script src="./vigil.js"></script>
+<script src="./north.js"></script>
+<script src="./city.js"></script>
+<script src="./forest.js"></script>
+<script src="./chart.js"></script>
+<script src="./valley.js"></script>
+<script src="./motion.js"></script>
+<script src="./mirror.js"></script>
+<script src="./flight.js"></script>
+<script src="./lesson.js"></script>
+<script src="./sky.js"></script>
+</body></html>

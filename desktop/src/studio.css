@@ -1,0 +1,27 @@
+#toStudio,#cabinet button{font:inherit;color:#fbe5bf;border:0;background:none;outline-offset:4px;cursor:pointer;letter-spacing:.13em;transition:color .22s, background .22s}
+#toStudio{font-size:15px;letter-spacing:.32em;margin-top:3vh;border-bottom:1px solid #e6be7f73;padding:.6em .27em .5em .58em}
+#toStudio:hover{color:white;border-color:#f9d892}
+.museum-open #cover{display:none}
+#cabinet{position:fixed;inset:0;z-index:55;color:#f9edd8;font-family:'Songti SC','STSong',serif;background:linear-gradient(90deg,#0b161f8d,transparent 36%),linear-gradient(0deg,#0a151dba,transparent 14%);touch-action:none;cursor:grab;user-select:none}
+#cabinet:active{cursor:grabbing}
+#cabinet header{position:absolute;inset:4.6vh 5.1vw auto;display:flex;align-items:center;justify-content:space-between;letter-spacing:.37em;font-size:16px}
+#cabinet header button{font-size:14px;padding:.45em .8em;border:1px solid #e1c3866b}
+.cx-info{position:absolute;left:5.3vw;top:36%;text-shadow:0 2px 10px #111c26;pointer-events:none}
+.cx-info small{color:#e8c58c;font:13px 'PingFang SC',sans-serif;letter-spacing:.23em}
+.cx-info h2{font:500 clamp(30px,3.44vw,72px) 'Kaiti SC',serif;letter-spacing:.14em;margin:.42em 0 .56em}
+.cx-info p{font:14px/2 'PingFang SC',sans-serif;color:#ecdcbfd9;letter-spacing:.07em}
+.cx-opts{pointer-events:auto;display:flex;align-items:center;gap:1.12em;margin-top:2em;font-size:15px}
+#cabinet .cx-opts button{border-bottom:1px solid #ebc6848c;padding:6px 0}
+.cx-status{position:absolute;top:45%;left:56%;transform:translateX(-50%);letter-spacing:.25em}
+.cx-foot{position:absolute;text-align:center;inset:auto 3vw 2.7vh}
+.cx-foot p{color:#eadccbc7;font:12px 'PingFang SC',sans-serif;letter-spacing:.16em}
+.cx-foot nav{display:flex;align-items:center;justify-content:safe center;overflow-x:auto;gap:.35em}
+#cabinet nav button{padding:.6em clamp(7px,.87vw,19px);white-space:nowrap;font-size:clamp(13px,1.15vw,18px);border-block:1px solid transparent}
+#cabinet nav button[aria-current=true]{border-color:#ebc6849e;color:#ffedcc;background:linear-gradient(90deg,transparent,#a44c339e,transparent)}
+#cabinet button:hover{color:#fff;background-color:#e8c58c19}
+@media(max-height:630px){.cx-info{top:24%}.cx-foot p{display:none}}
+#cabinet{background:linear-gradient(90deg,#0b161f91,transparent 36%),linear-gradient(0deg,#08121ae8 0%,#0d151bb0 6%,transparent 20%)}.cx-foot p{color:#ffeed7;text-shadow:0 1px 4px #080708}.cx-info h2{color:#ffeed6}#cabinet nav button{font-weight:500}
+
+#cabinet [data-mood][aria-pressed=true]{color:#fff6cd;border-color:#fff2b5;box-shadow:0 2px 0 #e9c4809c}
+#cabinet [data-mood][hidden]{display:none}
+@media(max-width:1120px){.cx-opts{max-width:21vw;gap:.4em .84em;flex-wrap:wrap}.cx-opts button{white-space:nowrap}}

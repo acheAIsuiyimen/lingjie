@@ -1,0 +1,48 @@
+《灵界》非商业使用许可 1.0
+Lingjie Noncommercial License 1.0
+
+Copyright (c) 2026 acheAIsuiyimen
+
+适用范围
+本许可适用于本仓库中权利人有权许可的原创代码、构建产物中的原创部分、
+故事、界面、美术、三维模型、贴图、图标、声音设计和其他项目内容。
+无论相关内容以独立文件、压缩数据或嵌入脚本的形式存在，均适用相同条件。
+第三方组件、第三方权利和法律允许自由使用的内容另按下文处理。
+
+允许的使用
+在遵守本许可的前提下，你可以免费运行、阅读、复制、研究、修改、展示和
+分享本项目及其改作，包括非商业学习、个人创作、非商业教学和免费社区试玩。
+分享时请保留本许可、作者署名、项目网址和第三方声明，明确标注所做改动。
+本项目的原有部分在改作中继续受本许可约束。请勿暗示改作获得原作者背书。
+
+非商业条件
+未经权利人事先另行书面许可，不得直接或间接将上述内容用于取得商业利益、
+经营优势或金钱报酬，包括但不限于下列用途。
+
+* 销售、出租、付费下载、会员专享、内购、付费解锁、广告变现或商业赞助。
+* 将本项目或改作作为商业产品、商业服务、付费课程或商业委托交付的一部分。
+* 将代码、模型、贴图、场景、截图或录屏用于商业宣传、资产转售、引流获客，
+  或换名、换皮、重新打包后商业发行。
+
+即使最终用户可以免费使用，带有上述商业目的的使用也不在许可范围内。
+
+其他权利与责任
+第三方库及其代码遵循各自的许可，详见 THIRD_PARTY_NOTICES.md。
+本许可不对这些第三方组件另加限制，也不授予任何第三方享有的权利、商标权、
+肖像权或超出权利人可授权范围的权利。法律允许的例外与限制不受影响。
+本项目按现状提供。在适用法律允许的范围内，权利人不提供任何担保，
+也不对使用本项目产生的损失承担责任。违反许可时，本许可授予的权利自动终止。
+未明确授予的权利由各自权利人保留。
+
+https://github.com/acheAIsuiyimen/lingjie
+
+English summary (the Chinese terms above govern)
+You may play, study, copy, modify, display and share the project for noncommercial
+purposes only. Keep this license, credits, source link and third-party notices,
+and mark changes. The original material remains under these terms in derivatives.
+Commercial use requires separate prior written permission. This covers sales,
+ads, sponsorship, paid access, client work, commercial promotion and inclusion
+in commercial products or services, even when access is free. The restriction
+applies to original code and game assets within the licensor's rights.
+Third-party components retain their own licenses. No warranty is provided.
+Rights granted here terminate upon violation.

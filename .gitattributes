@@ -1,0 +1,12 @@
+* text=auto eol=lf
+*.vol binary
+*.glb binary
+*.jpg binary
+*.png binary
+desktop/dist/** linguist-generated
+lite/dragon.js linguist-generated
+lite/mesh.js linguist-generated
+lite/palace.js linguist-generated
+lite/lotus.js linguist-generated
+lite/vigil.js linguist-generated
+lite/vow.js linguist-generated

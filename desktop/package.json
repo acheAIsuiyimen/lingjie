@@ -1,0 +1,13 @@
+{
+  "name": "lingjie",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "three": "0.180.0",
+    "esbuild": "0.25.12"
+  },
+  "scripts": {
+    "build": "node build.mjs"
+  },
+  "license": "SEE LICENSE IN ../LICENSE"
+}
