@@ -8,7 +8,8 @@
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
 <link rel="icon" type="image/png" href="../art/icon.png">
-<link rel="stylesheet" href="./sky.css">
+<link rel="preload" as="image" href="../art/arc.jpg" fetchpriority="high">
+<link rel="stylesheet" href="./sky.css?v=2">
 </head>
 <body>
 <main id="world" aria-label="灵界乘风">
@@ -60,7 +61,7 @@
  <div id="legend"><div id="modes"><button id="jump" aria-pressed="true">直达</button><button id="lead" aria-pressed="false">引路</button></div>
  <div id="points"></div></div></div>
  <p id="how"></p></div></section>
-<div id="loader" class="foot">云开见山</div>
+<div id="loader" role="status"><span>正在载入云海</span></div>
 <div id="frame" hidden>
  <p id="shutterTip">点快门，留下第一张云海照片</p>
  <button id="zoom" aria-label="切换焦距">1×</button><button id="back">返回</button>
